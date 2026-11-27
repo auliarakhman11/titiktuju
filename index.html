@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TitikTuju Angkutan — Jasa Angkutan Barang Kalimantan Selatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #124E55;
+      --color-primary-dark: #0B353A;
+      --color-accent: #F2B029;
+      --color-accent-hover: #D99A1E;
+      --color-bg-light: #F8FAFC;
+      --color-surface: #FFFFFF;
+      --color-text-main: #1E293B;
+      --color-text-muted: #64748B;
+      --color-border: #E2E8F0;
+      --font-heading: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg-light);
+      color: var(--color-text-main);
+      overflow-x: hidden;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================
+       1. BRAND PRELOADER SCREEN
+       ========================================= */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #FFFFFF;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.6s ease;
+    }
+
+    #preloader.loaded {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .preloader-logo-wrap {
+      width: 260px;
+      max-width: 80vw;
+    }
+
+    .preloader-logo-wrap svg {
+      width: 100%;
+      height: auto;
+    }
+
+    #preloader #dot-inner {
+      animation: pulseDot 1.4s ease-in-out infinite alternate;
+      transform-origin: 95px 205px;
+    }
+
+    #preloader #path-arrow {
+      animation: launchArrow 1.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
+      transform-origin: 200px 140px;
+    }
+
+    #preloader #accent-wing-top, #preloader #accent-wing-bottom {
+      animation: wingFlutter 1.6s ease-in-out infinite alternate;
+      transform-origin: 180px 140px;
+    }
+
+    #preloader #wordmark-titiktuju {
+      animation: revealText 1.2s ease-out forwards;
+    }
+
+    @keyframes pulseDot {
+      0% { transform: scale(0.85); filter: drop-shadow(0 0 2px rgba(242, 176, 41, 0.4)); }
+      100% { transform: scale(1.3); filter: drop-shadow(0 0 10px rgba(242, 176, 41, 0.8)); }
+    }
+
+    @keyframes launchArrow {
+      0% { transform: translate(-4px, 4px); }
+      100% { transform: translate(8px, -8px); }
+    }
+
+    @keyframes wingFlutter {
+      0% { transform: scale(0.92); opacity: 0.8; }
+      100% { transform: scale(1.08); opacity: 1; }
+    }
+
+    @keyframes revealText {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .preloader-progress {
+      width: 140px;
+      height: 3px;
+      background: #E2E8F0;
+      border-radius: 4px;
+      margin-top: 24px;
+      overflow: hidden;
+    }
+
+    .preloader-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      animation: loadProgress 1.3s ease-in-out infinite;
+    }
+
+    @keyframes loadProgress {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* =========================================
+       2. STICKY GLASS NAVBAR
+       ========================================= */
+    .nav-wrapper {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .brand-logo-img {
+      height: 38px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--color-text-main);
+      transition: color 0.2s ease;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--color-primary);
+    }
+
+    .nav-links a.active {
+      font-weight: 800;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: var(--color-accent);
+      border-radius: 2px;
+    }
+
+    .btn-nav-cta {
+      background: var(--color-accent);
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(242, 176, 41, 0.35);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav-cta:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================
+       3. HERO SECTION & PARALLAX COMPOSITION
+       ========================================= */
+    .hero-container {
+      position: relative;
+      max-width: 1320px;
+      margin: 10px auto 40px auto;
+      padding: 30px 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      align-items: center;
+      gap: 36px;
+      min-height: 720px;
+    }
+
+    .hero-content {
+      z-index: 10;
+      position: relative;
+    }
+
+    .category-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(18, 78, 85, 0.08);
+      border: 1px solid rgba(18, 78, 85, 0.2);
+      border-radius: 20px;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 3.8vw, 48px);
+      font-weight: 800;
+      line-height: 1.16;
+      color: var(--color-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: #475569;
+      line-height: 1.65;
+      margin-bottom: 24px;
+      max-width: 530px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 14px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(242, 176, 41, 0.35);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--color-surface);
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 22px;
+      border: 2px solid var(--color-primary);
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(18, 78, 85, 0.05);
+    }
+
+    /* Route & Fare Estimator Bar (Grounded & Tactical) */
+    .quick-estimator-bar {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-top: 20px;
+      max-width: 630px;
+      position: relative;
+      z-index: 40;
+    }
+
+    .estimator-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .estimator-label {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .estimator-distance-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-primary);
+      background: rgba(242, 176, 41, 0.2);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .estimator-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr 1.25fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .estimator-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+
+    .estimator-field label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .estimator-field select {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-main);
+      padding: 8px 10px;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      background: #F8FAFC;
+      outline: none;
+      cursor: pointer;
+      height: 38px;
+    }
+
+    .estimator-field select:focus {
+      border-color: var(--color-primary);
+    }
+
+    /* Searchable Select Components */
+    .searchable-select {
+      position: relative;
+      width: 100%;
+    }
+
+    .searchable-trigger {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-main);
+      padding: 8px 10px;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      background: #F8FAFC;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      height: 38px;
+    }
+
+    .searchable-trigger:hover, .searchable-select.open .searchable-trigger {
+      border-color: var(--color-primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(18, 78, 85, 0.08);
+    }
+
+    .trigger-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-grow: 1;
+      padding-right: 4px;
+    }
+
+    .trigger-chevron {
+      color: var(--color-text-muted);
+      font-size: 10px;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .searchable-select.open .trigger-chevron {
+      transform: rotate(180deg);
+      color: var(--color-primary);
+    }
+
+    .searchable-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      width: 320px;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    #wrap-muatan .searchable-dropdown {
+      right: 0;
+      left: auto;
+    }
+
+    .searchable-select.open .searchable-dropdown {
+      display: flex;
+      animation: dropFade 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes dropFade {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .search-input-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--color-border);
+      background: #F8FAFC;
+    }
+
+    .search-input-box svg {
+      color: var(--color-text-muted);
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 12px;
+      color: var(--color-text-main);
+      width: 100%;
+      outline: none;
+    }
+
+    .searchable-options {
+      max-height: 250px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 0;
+      overscroll-behavior: contain;
+    }
+
+    .searchable-options::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .searchable-options::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 4px;
+    }
+
+    .searchable-options::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+
+    .searchable-options::-webkit-scrollbar-thumb:hover {
+      background: var(--color-primary);
+    }
+
+    .opt-group-label {
+      padding: 6px 12px 3px 12px;
+      font-family: var(--font-heading);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--color-primary);
+      background: rgba(18, 78, 85, 0.05);
+      border-top: 1px solid rgba(18, 78, 85, 0.06);
+    }
+
+    .opt-group-label:first-child {
+      border-top: none;
+    }
+
+    .search-option {
+      padding: 7px 12px;
+      font-size: 12px;
+      color: var(--color-text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.15s ease, color 0.15s ease;
+      gap: 8px;
+    }
+
+    .search-option:hover, .search-option.selected {
+      background: rgba(242, 176, 41, 0.16);
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .opt-badge {
+      font-size: 10px;
+      color: var(--color-text-muted);
+      background: #E2E8F0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .no-results {
+      padding: 16px 12px;
+      font-size: 12px;
+      color: var(--color-text-muted);
+      text-align: center;
+    }
+
+    .btn-estimate-go {
+      background: var(--color-primary);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      height: 39px;
+      margin-top: 17px;
+      white-space: nowrap;
+    }
+
+    .btn-estimate-go:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Parallax Viewport */
+    .parallax-viewport {
+      position: relative;
+      height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .parallax-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Layer 1: Background Menara Siring */
+    .layer-bg { z-index: 1; }
+    .menara-container {
+      position: absolute;
+      right: 0;
+      top: 30px;
+      width: 530px;
+      height: 398px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+      border: 1px solid var(--color-border);
+      background: #FFFFFF;
+    }
+
+    .menara-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+    }
+
+    .location-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 5px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--color-border);
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    /* Layer 2: Midground Subtle Contours */
+    .layer-mid { z-index: 2; }
+    .contour-circle-saffron {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 176, 41, 0.18) 0%, rgba(242, 176, 41, 0.01) 70%);
+      border: 1.5px solid rgba(242, 176, 41, 0.3);
+      right: 30px;
+      top: 50px;
+    }
+
+    .contour-circle-teal {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(18, 78, 85, 0.12) 0%, rgba(18, 78, 85, 0.01) 70%);
+      border: 1.5px solid rgba(18, 78, 85, 0.2);
+      right: 160px;
+      top: 130px;
+    }
+
+    /* Layer 3: Foreground Mascot */
+    .layer-fg { z-index: 3; pointer-events: auto; }
+    .mascot-wrapper {
+      position: relative;
+      width: 430px;
+      height: 575px;
+      margin-left: 60px;
+      margin-top: 30px;
+      animation: floatMascot 4s ease-in-out infinite alternate;
+    }
+
+    .mascot-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 28px rgba(18, 78, 85, 0.18));
+    }
+
+    @keyframes floatMascot {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+
+    .floating-card-1 {
+      position: absolute;
+      top: 160px;
+      left: -50px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+      z-index: 10;
+      animation: floatCard1 4s ease-in-out infinite alternate;
+    }
+
+    .floating-card-2 {
+      position: absolute;
+      bottom: 50px;
+      right: -10px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 2px solid var(--color-accent);
+      border-radius: 12px;
+      padding: 10px 18px;
+      box-shadow: 0 8px 24px rgba(242, 176, 41, 0.2);
+      z-index: 10;
+      animation: floatCard2 4s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatCard1 {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-6px); }
+    }
+    @keyframes floatCard2 {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-7px); }
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--color-primary);
+    }
+
+    .card-sub {
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* =========================================
+       4. SECTION 3 BUKTI KEUNGGULAN (REALISTIS)
+       ========================================= */
+    .section-keunggulan {
+      max-width: 1260px;
+      margin: 40px auto 70px auto;
+      padding: 0 24px;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .proof-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .proof-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-primary);
+    }
+
+    .proof-icon {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .proof-icon svg {
+      width: 56px;
+      height: 56px;
+      display: block;
+    }
+
+    .proof-title {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .proof-desc {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       5. SECTION PANDUAN ARMADA & SPESIFIKASI
+       ========================================= */
+    .section-armada {
+      max-width: 1260px;
+      margin: 70px auto;
+      padding: 0 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--color-primary);
+      background: rgba(18, 78, 85, 0.08);
+      padding: 6px 14px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 30px;
+      color: var(--color-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--color-text-muted);
+      margin-top: 6px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--color-border);
+      background: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--color-primary);
+      color: #FFFFFF;
+      border-color: var(--color-primary);
+    }
+
+    .armada-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .armada-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .armada-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--color-accent);
+      box-shadow: 0 10px 28px rgba(18, 78, 85, 0.1);
+    }
+
+    .armada-img-wrap {
+      width: 100%;
+      height: 190px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+    }
+
+    .armada-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transition: transform 0.3s ease;
+    }
+
+    .armada-card:hover .armada-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .armada-name {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+
+    .armada-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 10px 0;
+      padding: 10px;
+      background: #F8FAFC;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .spec-item {
+      display: flex;
+      justify-content: space-between;
+      color: var(--color-text-muted);
+    }
+
+    .spec-item strong {
+      color: var(--color-text-main);
+    }
+
+    .armada-fit {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .armada-fit strong {
+      color: var(--color-primary);
+    }
+
+    .btn-card-order {
+      background: var(--color-accent);
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: block;
+    }
+
+    .btn-card-order:hover {
+      background: var(--color-accent-hover);
+    }
+
+    /* =========================================
+       6. SECTION RUTE & KORIDOR KALIMANTAN SELATAN
+       ========================================= */
+    .section-wilayah {
+      max-width: 1260px;
+      margin: 80px auto;
+      padding: 0 24px;
+    }
+
+    .wilayah-card-wrapper {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .wilayah-map-wrap {
+      width: 100%;
+      height: 380px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #F8FAFC;
+      border: 1px solid var(--color-border);
+    }
+
+    .wilayah-map-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wilayah-content h3 {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+
+    .wilayah-desc {
+      font-size: 15px;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .city-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .city-pill {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(18, 78, 85, 0.08);
+      color: var(--color-primary);
+      border: 1px solid rgba(18, 78, 85, 0.15);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .city-pill:hover {
+      background: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .route-service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--color-text-main);
+    }
+
+    .route-service-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .route-service-list li::before {
+      content: '✓';
+      color: var(--color-accent);
+      font-weight: 800;
+    }
+
+    /* =========================================
+       7. SECTION CARA PESAN (ZIG-ZAG TIMELINE SEPERTI DETIK 3-6)
+       ========================================= */
+    .section-steps {
+      max-width: 1260px;
+      margin: 100px auto;
+      padding: 0 24px;
+    }
+
+    .timeline-container {
+      position: relative;
+      max-width: 960px;
+      margin: 50px auto 0 auto;
+      padding: 30px 0;
+    }
+
+    /* Central vertical line */
+    .timeline-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: rgba(18, 78, 85, 0.15);
+    }
+
+    /* Active progress filling line */
+    .timeline-progress-line {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 3px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, var(--color-accent), var(--color-primary));
+      height: 25%;
+      border-radius: 2px;
+      box-shadow: 0 0 10px rgba(242, 176, 41, 0.6);
+      transition: height 0.15s ease-out;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 60px;
+      width: 100%;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Alternating left and right */
+    .timeline-item.left {
+      justify-content: flex-start;
+    }
+
+    .timeline-item.right {
+      justify-content: flex-end;
+    }
+
+    /* Central node circle */
+    .timeline-node {
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--color-primary);
+      z-index: 10;
+      box-shadow: 0 4px 14px rgba(18, 78, 85, 0.15);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .timeline-item.active .timeline-node {
+      background: var(--color-primary);
+      border-color: var(--color-accent);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 6px rgba(242, 176, 41, 0.25), 0 8px 20px rgba(18, 78, 85, 0.3);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    /* Card styling */
+    .timeline-card {
+      width: 44%;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      padding: 24px 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      position: relative;
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0.4;
+    }
+
+    .timeline-item.left .timeline-card {
+      transform: translateX(-24px);
+    }
+
+    .timeline-item.right .timeline-card {
+      transform: translateX(24px);
+    }
+
+    .timeline-item.active .timeline-card {
+      opacity: 1;
+      transform: translateX(0);
+      border-color: var(--color-primary);
+      box-shadow: 0 12px 32px rgba(18, 78, 85, 0.09);
+    }
+
+    .timeline-step-badge {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-accent-hover);
+      background: rgba(242, 176, 41, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+
+    /* Responsive Timeline for Mobile */
+    @media (max-width: 900px) {
+      .timeline-spine {
+        left: 24px;
+      }
+      .timeline-progress-line {
+        left: 24px;
+      }
+      .timeline-item.left, .timeline-item.right {
+        justify-content: flex-end;
+      }
+      .timeline-node {
+        left: 24px;
+      }
+      .timeline-card {
+        width: calc(100% - 60px);
+      }
+    }
+
+    /* =========================================
+       8. SECTION FAQ LAPANGAN
+       ========================================= */
+    .section-faq {
+      max-width: 860px;
+      margin: 80px auto;
+      padding: 0 24px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item:hover {
+      border-color: var(--color-primary);
+    }
+
+    .faq-question {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      margin-top: 10px;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .faq-toggle {
+      font-size: 18px;
+      color: var(--color-primary);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-toggle {
+      transform: rotate(45deg);
+    }
+
+    /* ==============================================================
+       9. SIGNATURE PARALLAX BANNER & TRAVEL TEASER (NO EMOJIS, CRAFTED)
+       ============================================================== */
+    .signature-banner-wrap {
+      position: relative;
+      background: var(--color-primary);
+      border-radius: 36px 36px 0 0;
+      margin-top: 80px;
+      padding: 80px 24px 90px 24px;
+      overflow: hidden;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    /* Subtle architectural geometric watermarks */
+    .banner-watermark-left {
+      position: absolute;
+      left: -60px;
+      bottom: -60px;
+      width: 280px;
+      height: 280px;
+      border: 2px solid rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .banner-watermark-right {
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 360px;
+      height: 360px;
+      border: 2px solid rgba(242, 176, 41, 0.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .banner-badge {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      background: rgba(242, 176, 41, 0.15);
+      padding: 6px 14px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    .banner-title {
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    .banner-sub {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .btn-banner-wa {
+      background: var(--color-accent);
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 16px 34px;
+      border-radius: 12px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-banner-wa:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Grounded Coming Soon Travel Card */
+    .travel-teaser-card {
+      margin-top: 40px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 16px 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      max-width: 600px;
+    }
+
+    .travel-badge-pill {
+      background: var(--color-accent);
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .travel-text {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.4;
+    }
+
+    /* =========================================
+       10. FOOTER RESMI
+       ========================================= */
+    footer {
+      background: var(--color-primary-dark);
+      color: #FFFFFF;
+      padding: 48px 24px 28px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 28px;
+      margin-bottom: 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-logo-img {
+      height: 42px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 380px;
+    }
+
+    .footer-contacts {
+      text-align: right;
+    }
+
+    .footer-contacts p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 4px;
+    }
+
+    .footer-contacts strong {
+      color: var(--color-accent);
+    }
+
+    .footer-copy {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* =========================================
+       NATIVE MOBILE & TABLET BOTTOM TAB BAR
+       ========================================= */
+    .bottom-tab-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(18, 78, 85, 0.12);
+      box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.08);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) 10px;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .bottom-tab-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #64748B;
+      padding: 5px 2px;
+      border-radius: 12px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .bottom-tab-item:active {
+      transform: scale(0.92);
+      background: rgba(18, 78, 85, 0.05);
+    }
+
+    .bottom-tab-icon {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 3px;
+      transition: all 0.2s ease;
+    }
+
+    .bottom-tab-icon svg {
+      width: 21px;
+      height: 21px;
+      stroke: #64748B;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.2s ease, transform 0.2s ease;
+    }
+
+    .bottom-tab-label {
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: color 0.2s ease, font-weight 0.2s ease;
+      line-height: 1;
+    }
+
+    /* Active State for Mobile Bottom Tab */
+    .bottom-tab-item.active {
+      color: var(--color-primary);
+    }
+
+    .bottom-tab-item.active .bottom-tab-icon svg {
+      stroke: var(--color-primary);
+      transform: translateY(-1px);
+    }
+
+    .bottom-tab-item.active .bottom-tab-label {
+      font-weight: 800;
+      color: var(--color-primary);
+    }
+
+    .bottom-tab-item::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .bottom-tab-item.active::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* =========================================
+       11. RESPONSIVE FOR TABLET & MOBILE (<=960PX)
+       ========================================= */
+    @media (max-width: 960px) {
+      body {
+        padding-bottom: 76px;
+      }
+      .bottom-tab-bar {
+        display: flex;
+      }
+      .nav-links { display: none; }
+      .hero-container {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        min-height: auto;
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+      .estimator-grid {
+        grid-template-columns: 1fr;
+      }
+      .searchable-dropdown {
+        width: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+      }
+      .btn-estimate-go {
+        margin-top: 8px;
+      }
+      .parallax-viewport {
+        height: 380px;
+        overflow: hidden;
+        position: relative;
+        margin-top: 8px;
+      }
+      .menara-container {
+        width: 100%;
+        max-width: 320px;
+        height: 220px;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        right: auto;
+      }
+      .contour-circle-saffron {
+        width: 300px;
+        height: 300px;
+        right: 50%;
+        transform: translateX(50%);
+        top: 20px;
+      }
+      .contour-circle-teal {
+        width: 240px;
+        height: 240px;
+        right: 50%;
+        transform: translateX(50%);
+        top: 50px;
+      }
+      .mascot-wrapper {
+        width: 240px;
+        height: 320px;
+        margin: 0 auto;
+      }
+      .floating-card-1 { left: 0; top: 30px; }
+      .floating-card-2 { right: 0; bottom: 10px; }
+      .section-keunggulan {
+        position: relative;
+        z-index: 10;
+        margin-top: 40px;
+      }
+      .proof-grid {
+        grid-template-columns: 1fr;
+      }
+      /* Tablet 2-Column Balanced Grid */
+      .armada-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+      .armada-img-wrap {
+        height: 180px;
+        padding: 10px;
+      }
+      .wilayah-card-wrapper {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      .wilayah-map-wrap {
+        height: 260px;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-contacts {
+        text-align: left;
+      }
+    }
+
+    /* Small Screen Phones (<=580px) */
+    @media (max-width: 580px) {
+      .parallax-viewport {
+        height: 340px;
+      }
+      .menara-container {
+        max-width: 280px;
+        height: 190px;
+      }
+      .mascot-wrapper {
+        width: 210px;
+        height: 280px;
+      }
+      .armada-grid {
+        grid-template-columns: 1fr;
+      }
+      .armada-img-wrap {
+        height: 175px;
+        padding: 8px;
+      }
+    }
+
+    /* =========================================
+       12. SCROLL REVEAL & STAGGERED ENTRANCE SYSTEM
+       ========================================= */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-36px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-left.revealed {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(36px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-right.revealed {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-scale.revealed {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Stagger Delays */
+    .delay-100 { transition-delay: 0.1s !important; }
+    .delay-150 { transition-delay: 0.15s !important; }
+    .delay-200 { transition-delay: 0.2s !important; }
+    .delay-300 { transition-delay: 0.3s !important; }
+    .delay-400 { transition-delay: 0.4s !important; }
+    .delay-500 { transition-delay: 0.5s !important; }
+
+    /* Accessibility: Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-wrapper, .floating-card-1, .floating-card-2 {
+        animation: none;
+      }
+      .parallax-layer {
+        transition: none;
+      }
+      .reveal-item, .reveal-left, .reveal-right, .reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       1. BRAND PRELOADER SCREEN
+       ========================================= -->
+  <div id="preloader">
+    <div class="preloader-logo-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" width="800" height="280">
+        <g id="icon-titiktuju">
+          <path id="accent-wing-top" d="M 132 92 Q 158 74 182 106 L 160 128 Z" fill="#F2B029"/>
+          <path id="accent-wing-bottom" d="M 224 144 Q 258 174 236 202 L 202 166 Z" fill="#F2B029"/>
+          <path id="path-bar-1" d="M 86.5 196.5 L 171.5 111.5 L 188.5 128.5 L 103.5 213.5 Z" fill="#124E55"/>
+          <circle id="dot-outer" cx="95" cy="205" r="32" fill="#124E55"/>
+          <circle id="dot-inner" cx="95" cy="205" r="12" fill="#F2B029"/>
+          <path id="path-arrow" d="M 137 200 L 226 111 L 206 91 L 281 74 L 264.5 149.5 L 244.5 129.5 L 174 200 Z" fill="#124E55"/>
+        </g>
+        <g id="wordmark-titiktuju">
+          <text x="315" y="162" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="92" fill="#124E55" letter-spacing="-2">TitikTuju</text>
+          <text x="318" y="210" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="33" fill="#124E55" letter-spacing="10">ANGKUTAN</text>
+        </g>
+      </svg>
+    </div>
+    <div class="preloader-progress">
+      <div class="preloader-bar"></div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       2. STICKY GLASS NAVBAR
+       ========================================= -->
+  <header class="nav-wrapper">
+    <nav class="navbar">
+      <a href="#" class="brand-logo">
+        <img src="logo-titiktuju.svg" alt="TitikTuju Logo" class="brand-logo-img">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#keunggulan">Keunggulan</a></li>
+        <li><a href="#armada">Pilihan Armada</a></li>
+        <li><a href="#wilayah">Cakupan Rute</a></li>
+        <li><a href="#cara-pesan">Cara Pesan</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <a href="https://wa.me/62895704893952" target="_blank" class="btn-nav-cta">
+        Pesan via WA ↗
+      </a>
+    </nav>
+  </header>
+
+  <!-- =========================================
+       3. HERO SECTION (MULTI-LAYER PARALLAX)
+       ========================================= -->
+  <main class="hero-container" id="hero-stage">
+    
+    <!-- Hero Copy Left -->
+    <div class="hero-content">
+      <h1 class="hero-title">
+        Kirim Muatan Pian Wan Nang Terbaik!
+      </h1>
+
+      <p class="hero-sub">
+        Solusi angkut barang pindahan, stok toko, hingga material di Kalimantan Selatan. Armada terdekat siap meluncur—<em>Amanah, Lakas, wan Kapercayaan.</em>
+      </p>
+
+      <div class="cta-row">
+        <a href="https://wa.me/62895704893952?text=Halo%20TitikTuju,%20ulun%20handak%20tanya%20tarif%20angkutan%20barang." target="_blank" class="btn-primary">
+          💬 Pesan via WA (0895704893952)
+        </a>
+        <a href="#armada" class="btn-secondary">
+          Lihat Pilihan Armada ↓
+        </a>
+      </div>
+
+      <!-- Quick Route & Tariff Estimator Bar (Fungsional & Terkoneksi) -->
+      <div class="quick-estimator-bar">
+        <div class="estimator-header">
+          <div class="estimator-label">
+            ⚡ Estimasi Tarif Cepat Kalimantan Selatan
+          </div>
+          <div class="estimator-distance-badge" id="est-distance-badge">
+            ~35 km (Banjarmasin - Banjarbaru)
+          </div>
+        </div>
+
+        <div class="estimator-grid">
+          <div class="estimator-field">
+            <label>Titik Jemput</label>
+            <select id="est-jemput">
+              <option value="Banjarmasin" selected>Banjarmasin (Pusat)</option>
+              <option value="Banjarbaru">Banjarbaru (Kota)</option>
+              <option value="Martapura">Martapura (Kab. Banjar)</option>
+              <option value="Gambut">Gambut (Km 14-17)</option>
+              <option value="Bati-Bati">Bati-Bati (Industri)</option>
+              <option value="Pelaihari">Pelaihari (Tanah Laut)</option>
+              <option value="Marabahan">Marabahan (Batola)</option>
+            </select>
+          </div>
+
+          <!-- Tujuan (Searchable Dropdown) -->
+          <div class="estimator-field">
+            <label>Titik Tujuan Antar</label>
+            <div class="searchable-select" id="wrap-tujuan">
+              <input type="hidden" id="est-tujuan" value="Banjarbaru Kota">
+              <button type="button" class="searchable-trigger" id="trigger-tujuan" aria-expanded="false">
+                <span class="trigger-text" id="text-tujuan">Banjarbaru Kota</span>
+                <span class="trigger-chevron">▾</span>
+              </button>
+              <div class="searchable-dropdown" id="dropdown-tujuan" data-lenis-prevent="true">
+                <div class="search-input-box">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" class="search-input" id="search-tujuan" placeholder="Cari kota, kecamatan, kelurahan..." autocomplete="off">
+                </div>
+                <div class="searchable-options" id="options-tujuan" data-lenis-prevent="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jenis Muatan (Searchable Dropdown) -->
+          <div class="estimator-field">
+            <label>Jenis Muatan</label>
+            <div class="searchable-select" id="wrap-muatan">
+              <input type="hidden" id="est-muatan" value="Pindahan Kos / Kamar Mahasiswa">
+              <button type="button" class="searchable-trigger" id="trigger-muatan" aria-expanded="false">
+                <span class="trigger-text" id="text-muatan">Pindahan Kos / Kamar Mahasiswa</span>
+                <span class="trigger-chevron">▾</span>
+              </button>
+              <div class="searchable-dropdown" id="dropdown-muatan" data-lenis-prevent="true">
+                <div class="search-input-box">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" class="search-input" id="search-muatan" placeholder="Cari jenis barang muatan..." autocomplete="off">
+                </div>
+                <div class="searchable-options" id="options-muatan" data-lenis-prevent="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-estimate-go" id="btn-submit-estimate">
+            Cek Tarif ↗
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Parallax Composition Right -->
+    <div class="parallax-viewport">
+      
+      <!-- Layer 1: Background Menara Pandang Siring -->
+      <div class="parallax-layer layer-bg" id="layer-bg">
+        <div class="menara-container">
+          <img src="gambar/02-menara-pandang-siring.png" alt="Menara Pandang Siring Banjarmasin" class="menara-img">
+        </div>
+      </div>
+
+      <!-- Layer 2: Midground Subtle Contours -->
+      <div class="parallax-layer layer-mid" id="layer-mid">
+        <div class="contour-circle-saffron"></div>
+        <div class="contour-circle-teal"></div>
+      </div>
+
+      <!-- Layer 3: Foreground Mascot Bekantan -->
+      <div class="parallax-layer layer-fg" id="layer-fg">
+        <div class="mascot-wrapper">
+          <img src="gambar/01-bekantan-kurir-cutout.png" alt="Maskot Kurir Bekantan TitikTuju" class="mascot-img">
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- =========================================
+       4. SECTION BUKTI KEUNGGULAN (SESUAI POSTER RESMI)
+       ========================================= -->
+  <section class="section-keunggulan" id="keunggulan">
+    <div class="proof-grid">
+      <!-- Card 1: Armada Terdekat -->
+      <div class="proof-card reveal-item delay-100">
+        <div class="proof-icon">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="28" cy="28" r="26" stroke="#124E55" stroke-width="2" fill="#124E55"/>
+            <circle cx="28" cy="28" r="23" stroke="#F2B029" stroke-width="1.5" fill="#124E55"/>
+            <path d="M28 15C23.58 15 20 18.58 20 23C20 28.5 28 39 28 39C28 39 36 28.5 36 23C36 18.58 32.42 15 28 15Z" fill="#FFFFFF"/>
+            <circle cx="28" cy="23" r="3.5" fill="#F2B029"/>
+          </svg>
+        </div>
+        <h3 class="proof-title">ARMADA TERDEKAT</h3>
+        <p class="proof-subtitle" style="font-size: 13px; font-weight: 700; color: var(--color-accent-hover); margin-bottom: 6px;">Cepat tiba di titik jemput</p>
+        <p class="proof-desc">Jaringan mitra bersiaga di titik strategis Kalimantan Selatan sehingga unit meluncur tanpa menunggu lama.</p>
+      </div>
+
+      <!-- Card 2: Jaminan Barang Sampai -->
+      <div class="proof-card reveal-item delay-200">
+        <div class="proof-icon">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="28" cy="28" r="26" stroke="#124E55" stroke-width="2" fill="#124E55"/>
+            <circle cx="28" cy="28" r="23" stroke="#F2B029" stroke-width="1.5" fill="#124E55"/>
+            <path d="M28 16L18 20.5V26.5C18 33 22.3 39.1 28 40.5C33.7 39.1 38 33 38 26.5V20.5L28 16Z" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+            <path d="M23.5 28L26.5 31L32.5 24.5" stroke="#F2B029" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="proof-title">JAMINAN BARANG SAMPAI</h3>
+        <p class="proof-subtitle" style="font-size: 13px; font-weight: 700; color: var(--color-accent-hover); margin-bottom: 6px;">Muatan aman hingga tujuan</p>
+        <p class="proof-desc">Pengantaran dikawal penuh oleh mitra terverifikasi, barang diikat standar logistik dan dilindungi terpal anti-hujan.</p>
+      </div>
+
+      <!-- Card 3: Armada Lengkap & Pas -->
+      <div class="proof-card reveal-item delay-300">
+        <div class="proof-icon">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="28" cy="28" r="26" stroke="#124E55" stroke-width="2" fill="#124E55"/>
+            <circle cx="28" cy="28" r="23" stroke="#F2B029" stroke-width="1.5" fill="#124E55"/>
+            <rect x="17" y="22" width="14" height="11" rx="1.5" fill="#F2B029"/>
+            <path d="M31 24H35.5L38.5 28V33H31V24Z" fill="#FFFFFF"/>
+            <rect x="32" y="25.5" width="3.5" height="3" rx="0.5" fill="#124E55"/>
+            <circle cx="21.5" cy="34" r="2.5" fill="#FFFFFF"/>
+            <circle cx="21.5" cy="34" r="1.2" fill="#124E55"/>
+            <circle cx="35" cy="34" r="2.5" fill="#FFFFFF"/>
+            <circle cx="35" cy="34" r="1.2" fill="#124E55"/>
+            <line x1="16" y1="33" x2="39" y2="33" stroke="#FFFFFF" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3 class="proof-title">ARMADA LENGKAP & PAS</h3>
+        <p class="proof-subtitle" style="font-size: 13px; font-weight: 700; color: var(--color-accent-hover); margin-bottom: 6px;">Dari motor hingga truk mini</p>
+        <p class="proof-desc">Pilih kapasitas kendaraan yang paling sesuai dengan muatan pian agar ongkos tetap hemat dan muatan terangkut pas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       5. SECTION PANDUAN ARMADA & SPESIFIKASI
+       ========================================= -->
+  <section class="section-armada" id="armada">
+    <div class="section-header reveal-item">
+      <span class="section-badge">PILIHAN ARMADA RESMI</span>
+      <h2 class="section-title">Pilih Armada Sesuai Ukuran Muatan Pian</h2>
+      <p class="section-subtitle">Sesuaikan jenis kendaraan agar kapasitas pas dan ongkos tetap hemat</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs reveal-item delay-100">
+      <button class="tab-btn active" data-filter="all">Semua Unit</button>
+      <button class="tab-btn" data-filter="ringan">Muatan Ringan / Harian</button>
+      <button class="tab-btn" data-filter="sedang">Pindahan / Sedang</button>
+      <button class="tab-btn" data-filter="berat">Muatan Besar / Grosir</button>
+    </div>
+
+    <!-- Grid 4 Kartu Armada -->
+    <div class="armada-grid">
+      <!-- Card 1 -->
+      <div class="armada-card reveal-item delay-100" data-category="ringan">
+        <div class="armada-img-wrap">
+          <img src="gambar/03-armada-gerobak-motor.png" alt="Gerobak Motor TitikTuju">
+        </div>
+        <h3 class="armada-name">Gerobak Motor</h3>
+        <div class="armada-specs">
+          <div class="spec-item"><span>Kapasitas:</span> <strong>Maks 150 kg</strong></div>
+          <div class="spec-item"><span>Dimensi Bak:</span> <strong>1.0 x 0.8 x 0.6 m</strong></div>
+        </div>
+        <p class="armada-fit"><strong>Pas untuk:</strong> Kardus harian, galon air, tabung gas, kulkas 1 pintu, dan kiriman kilat UMKM dalam kota.</p>
+        <a href="https://wa.me/62895704893952?text=Halo%20TitikTuju,%20ulun%20handak%20pesan%20unit%20Gerobak%20Motor." target="_blank" class="btn-card-order">Pesan Gerobak Motor ↗</a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="armada-card reveal-item delay-200" data-category="sedang">
+        <div class="armada-img-wrap">
+          <img src="gambar/04-armada-tossa.png" alt="Tossa Roda 3 TitikTuju">
+        </div>
+        <h3 class="armada-name">Tossa Roda 3</h3>
+        <div class="armada-specs">
+          <div class="spec-item"><span>Kapasitas:</span> <strong>Maks 500 kg</strong></div>
+          <div class="spec-item"><span>Dimensi Bak:</span> <strong>1.5 x 1.1 x 0.8 m</strong></div>
+        </div>
+        <p class="armada-fit"><strong>Pas untuk:</strong> Barang dagangan pasar, mesin cuci, kasur busa, perabot sedang, dan jalan gang sempit.</p>
+        <a href="https://wa.me/62895704893952?text=Halo%20TitikTuju,%20ulun%20handak%20pesan%20unit%20Tossa%20Roda%203." target="_blank" class="btn-card-order">Pesan Tossa Roda 3 ↗</a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="armada-card reveal-item delay-300" data-category="sedang">
+        <div class="armada-img-wrap">
+          <img src="gambar/05-armada-pickup.png" alt="Mobil Pickup TitikTuju">
+        </div>
+        <h3 class="armada-name">Mobil Pickup</h3>
+        <div class="armada-specs">
+          <div class="spec-item"><span>Kapasitas:</span> <strong>Maks 1.000 kg (1 Ton)</strong></div>
+          <div class="spec-item"><span>Dimensi Bak:</span> <strong>2.3 x 1.6 x 0.9 m</strong></div>
+        </div>
+        <p class="armada-fit"><strong>Pas untuk:</strong> Pindahan kos/rumah tangga, lemari 3 pintu, springbed king, hasil kebun, dan antar-kota Kalsel.</p>
+        <a href="https://wa.me/62895704893952?text=Halo%20TitikTuju,%20ulun%20handak%20pesan%20unit%20Mobil%20Pickup." target="_blank" class="btn-card-order">Pesan Mobil Pickup ↗</a>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="armada-card reveal-item delay-400" data-category="berat">
+        <div class="armada-img-wrap">
+          <img src="gambar/06-armada-truk-mini-bak-terbuka.png" alt="Truk Mini TitikTuju">
+        </div>
+        <h3 class="armada-name">Truk Mini Engkel</h3>
+        <div class="armada-specs">
+          <div class="spec-item"><span>Kapasitas:</span> <strong>Maks 2.500 kg (2.5 Ton)</strong></div>
+          <div class="spec-item"><span>Dimensi Bak:</span> <strong>3.1 x 1.7 x 1.2 m</strong></div>
+        </div>
+        <p class="armada-fit"><strong>Pas untuk:</strong> Pindahan rumah penuh, semen/pasir, distribusi grosir partai besar, dan proyek renovasi.</p>
+        <a href="https://wa.me/62895704893952?text=Halo%20TitikTuju,%20ulun%20handak%20pesan%20unit%20Truk%20Mini." target="_blank" class="btn-card-order">Pesan Truk Mini ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       6. SECTION RUTE & KORIDOR KALIMANTAN SELATAN
+       ========================================= -->
+  <section class="section-wilayah" id="wilayah">
+    <div class="wilayah-card-wrapper">
+      <div class="wilayah-map-wrap reveal-left">
+        <img src="gambar/07-visual-rute-kalsel.png" alt="Peta Jalur Operasional TitikTuju Kalsel">
+      </div>
+
+      <div class="wilayah-content reveal-right delay-150">
+        <span class="section-badge">JANGKAUAN OPERASIONAL</span>
+        <h3>7 Titik Koridor Utama Kalimantan Selatan</h3>
+        <p class="wilayah-desc">
+          Kami menghubungkan sentra perdagangan, perkantoran, dan pemukiman di Kalimantan Selatan dengan pengiriman langsung tanpa transit:
+        </p>
+
+        <div class="city-pills">
+          <button class="city-pill" onclick="selectRouteCity('Banjarmasin')">Banjarmasin</button>
+          <button class="city-pill" onclick="selectRouteCity('Banjarbaru')">Banjarbaru</button>
+          <button class="city-pill" onclick="selectRouteCity('Gambut')">Gambut</button>
+          <button class="city-pill" onclick="selectRouteCity('Martapura')">Martapura</button>
+          <button class="city-pill" onclick="selectRouteCity('Bati-Bati')">Bati-Bati</button>
+          <button class="city-pill" onclick="selectRouteCity('Pelaihari')">Pelaihari</button>
+          <button class="city-pill" onclick="selectRouteCity('Marabahan')">Marabahan</button>
+        </div>
+
+        <ul class="route-service-list">
+          <li>Pengantaran dalam kota maupun rute lintas kabupaten/kota.</li>
+          <li>Armada langsung menjemput ke alamat gudang, toko, atau perumahan.</li>
+          <li>Pelacakan progres pengantaran berkala langsung via WhatsApp.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       7. SECTION ALUR PEMESANAN PRAKTIS
+       ========================================= -->
+  <section class="section-steps" id="cara-pesan">
+    <div class="section-header reveal-item">
+      <span class="section-badge">ALUR MUDAH</span>
+      <h2 class="section-title">3 Langkah Mudah Pesan Angkutan</h2>
+      <p class="section-subtitle">Tanpa instal aplikasi ribet, langsung konsultasi via WhatsApp</p>
+    </div>
+
+    <div class="timeline-container" id="timeline-stage">
+      <div class="timeline-spine"></div>
+      <div class="timeline-progress-line" id="timeline-progress"></div>
+
+      <!-- Step 1 (Left) -->
+      <div class="timeline-item left active" data-step="1">
+        <div class="timeline-node">1</div>
+        <div class="timeline-card">
+          <span class="timeline-step-badge">Langkah 01 • Konsultasi Cepat</span>
+          <h3 class="timeline-title">Kirim Rute & Foto Muatan</h3>
+          <p class="timeline-desc">Klik tombol WhatsApp <a href="https://wa.me/62895704893952" style="color: var(--color-primary); font-weight:700;">0895704893952</a>, infokan alamat penjemputan, tujuan di Kalimantan Selatan, dan foto barang yang ingin diangkut.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 (Right) -->
+      <div class="timeline-item right" data-step="2">
+        <div class="timeline-node">2</div>
+        <div class="timeline-card">
+          <span class="timeline-step-badge">Langkah 02 • Kepastian Layanan</span>
+          <h3 class="timeline-title">Konfirmasi Unit & Kesepakatan Tarif</h3>
+          <p class="timeline-desc">Admin TitikTuju mencarikan mitra armada terdekat yang paling pas (Gerobak Motor, Tossa, Pickup, atau Truk Mini) dan memberikan rincian tarif transparan tanpa biaya siluman.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 (Left) -->
+      <div class="timeline-item left" data-step="3">
+        <div class="timeline-node">3</div>
+        <div class="timeline-card">
+          <span class="timeline-step-badge">Langkah 03 • Pengantaran Aman</span>
+          <h3 class="timeline-title">Penjemputan Tepat Waktu & Pengantaran</h3>
+          <p class="timeline-desc">Mitra armada meluncur sesuai jadwal, mengamankan barang dengan terpal kedap air dan tali standar logistik, lalu mengantar sampai serah terima di alamat tujuan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       8. SECTION FAQ LAPANGAN
+       ========================================= -->
+  <section class="section-faq" id="faq">
+    <div class="section-header reveal-item">
+      <span class="section-badge">TANYA JAWAB</span>
+      <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item reveal-item delay-100">
+        <div class="faq-question">
+          <span>Apakah melayani pengiriman mendadak di hari yang sama (same-day)?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Ya, kami melayani pemesanan langsung untuk hari yang sama. Karena mitra armada tersebar di berbagai titik strategis Kalsel, unit terdekat dapat meluncur ke lokasi jemput Anda segera setelah konfirmasi.
+        </div>
+      </div>
+
+      <div class="faq-item reveal-item delay-200">
+        <div class="faq-question">
+          <span>Bagaimana jika hujan di perjalanan? Apakah muatan aman?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Seluruh unit armada bak terbuka (Tossa, Pickup, Truk Mini) dilengkapi dengan terpal penutup kedap air dan tali pengaman logistik untuk melindungi barang Anda dari cuaca panas maupun hujan lebat.
+        </div>
+      </div>
+
+      <div class="faq-item reveal-item delay-300">
+        <div class="faq-question">
+          <span>Apakah tersedia bantuan tenaga angkut untuk bongkar muat?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Pengemudi kami siap membantu penataan muatan di kendaraan. Jika Anda memerlukan tenaga angkut tambahan (misalnya untuk perabot berat atau naik tangga lantai 2), silakan infokan saat konsultasi di WhatsApp agar kami siapkan personil pendamping.
+        </div>
+      </div>
+
+      <div class="faq-item reveal-item delay-400">
+        <div class="faq-question">
+          <span>Bagaimana sistem pembayaran pemesanan angkutan?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Pembayaran sangat fleksibel: bisa melalui transfer bank resmi atau tunai langsung ke pengemudi setelah muatan tiba dengan selamat di alamat tujuan.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================================================
+       9. SIGNATURE PARALLAX BANNER & TRAVEL TEASER (CRAFTED, NO EMOJIS)
+       ============================================================== -->
+  <section class="signature-banner-wrap" id="signature-stage">
+    <div class="banner-watermark-left"></div>
+    <div class="banner-watermark-right"></div>
+
+    <div class="banner-content">
+      <span class="banner-badge reveal-item">KONSULTASI GRATIS HARI INI</span>
+      <h2 class="banner-title reveal-item delay-100">Siap Kirim Muatan Pian Hari Ini?</h2>
+      <p class="banner-sub reveal-item delay-200">Konsultasikan rute, jenis barang, dan dapatkan armada terdekat dalam hitungan menit.</p>
+      
+      <a href="https://wa.me/62895704893952?text=Halo%20TitikTuju,%20ulun%20handak%20tanya%20tarif%20angkutan%20barang." target="_blank" class="btn-banner-wa reveal-scale delay-300">
+        💬 Chat WhatsApp Resmi (0895704893952) ↗
+      </a>
+      
+      <div>
+        <div class="travel-teaser-card reveal-item delay-400">
+          <span class="travel-badge-pill">Coming Soon</span>
+          <div class="travel-text">
+            <strong>Segera Hadir: Layanan Travel Penumpang TitikTuju</strong> — Rute antar-kota Kalimantan Selatan yang aman, tepat waktu, dan nyaman.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       10. FOOTER RESMI
+       ========================================= -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="logo-titiktuju.svg" alt="TitikTuju Footer Logo" class="footer-logo-img">
+        <p class="footer-tagline">Jasa angkutan barang terpercaya untuk kebutuhan pindahan, stok toko UMKM, dan muatan material di Kalimantan Selatan.</p>
+      </div>
+
+      <div class="footer-contacts">
+        <p><strong>WhatsApp Resmi:</strong> 0895704893952</p>
+        <p><strong>Domain:</strong> titiktuju.com</p>
+        <p><strong>Instagram / TikTok:</strong> @titiktuju</p>
+        <p><strong>Area Operasional:</strong> Banjarmasin, Banjarbaru, Gambut, Martapura, Bati-Bati, Pelaihari, Marabahan</p>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 TitikTuju Logistik Kalimantan Selatan. Hak Cipta Dilindungi.</p>
+  </footer>
+
+  <!-- =========================================
+       NATIVE MOBILE & TABLET BOTTOM TAB BAR
+       ========================================= -->
+  <nav class="bottom-tab-bar" id="mobile-bottom-nav" aria-label="Navigasi Menu Mobile">
+    <a href="#keunggulan" class="bottom-tab-item" data-tab="keunggulan">
+      <div class="bottom-tab-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <span class="bottom-tab-label">Keunggulan</span>
+    </a>
+
+    <a href="#armada" class="bottom-tab-item" data-tab="armada">
+      <div class="bottom-tab-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="1" y="4" width="14" height="12" rx="1"/>
+          <polygon points="15 8 19 8 22 11 22 16 15 16 15 8"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/>
+          <circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+      </div>
+      <span class="bottom-tab-label">Armada</span>
+    </a>
+
+    <a href="#wilayah" class="bottom-tab-item" data-tab="wilayah">
+      <div class="bottom-tab-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <span class="bottom-tab-label">Rute</span>
+    </a>
+
+    <a href="#cara-pesan" class="bottom-tab-item" data-tab="cara-pesan">
+      <div class="bottom-tab-icon">
+        <svg viewBox="0 0 24 24">
+          <line x1="8" y1="6" x2="21" y2="6"/>
+          <line x1="8" y1="12" x2="21" y2="12"/>
+          <line x1="8" y1="18" x2="21" y2="18"/>
+          <circle cx="4" cy="6" r="1.5" fill="currentColor"/>
+          <circle cx="4" cy="12" r="1.5" fill="currentColor"/>
+          <circle cx="4" cy="18" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <span class="bottom-tab-label">Cara Pesan</span>
+    </a>
+
+    <a href="#faq" class="bottom-tab-item" data-tab="faq">
+      <div class="bottom-tab-icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <span class="bottom-tab-label">FAQ</span>
+    </a>
+  </nav>
+
+  <!-- =========================================
+       11. JAVASCRIPT: LOGIC & INTERACTIONS
+       ========================================= -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script>
+    // 1. Preloader dismissal
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        if (preloader) preloader.classList.add('loaded');
+      }, 1100);
+    });
+
+    // 2. Comprehensive Databases: Destinations & Cargo Types
+    const destinationGroups = [
+      {
+        group: "Banjarmasin (Pusat & Sekitarnya)",
+        items: [
+          { name: "Banjarmasin Kota (Pusat)", badge: "Kota", dist: 10 },
+          { name: "Banjarmasin Tengah", badge: "Kecamatan", dist: 10 },
+          { name: "Banjarmasin Utara (Kayu Tangi / Sungai Miai)", badge: "Kecamatan", dist: 12 },
+          { name: "Banjarmasin Selatan (Kelayan / Pemurus)", badge: "Kecamatan", dist: 12 },
+          { name: "Banjarmasin Barat (Belitung / Teluk Dalam)", badge: "Kecamatan", dist: 14 },
+          { name: "Banjarmasin Timur (Kuripan / Pengambangan)", badge: "Kecamatan", dist: 12 },
+          { name: "Pelabuhan Trisakti", badge: "Kawasan Industri", dist: 15 },
+          { name: "Pasar Sudimampir / Ujung Murung", badge: "Sentra Grosir", dist: 10 }
+        ]
+      },
+      {
+        group: "Banjarbaru & Gambut (Kawasan Strategis)",
+        items: [
+          { name: "Banjarbaru Kota", badge: "Ibukota Kalsel", dist: 35 },
+          { name: "Loktabat (Utara / Selatan)", badge: "Kelurahan", dist: 33 },
+          { name: "Landasan Ulin (Bandara Syamsudin Noor)", badge: "Kecamatan", dist: 25 },
+          { name: "Liang Anggang", badge: "Kecamatan", dist: 22 },
+          { name: "Cempaka", badge: "Kecamatan", dist: 40 },
+          { name: "Sungai Ulin", badge: "Kelurahan", dist: 38 },
+          { name: "Gambut (Km 14 - Km 17 Pergudangan)", badge: "Sentra Logistik", dist: 16 },
+          { name: "Kertak Hanyar (Km 7 - Km 10)", badge: "Kecamatan", dist: 8 },
+          { name: "Sungai Tabuk", badge: "Kecamatan", dist: 20 },
+          { name: "Aluh-Aluh", badge: "Kecamatan", dist: 32 }
+        ]
+      },
+      {
+        group: "Kabupaten Banjar & Martapura",
+        items: [
+          { name: "Martapura Kota (Sekumpul / Pasar Batuah)", badge: "Pusat Santri", dist: 42 },
+          { name: "Astambul", badge: "Kecamatan", dist: 50 },
+          { name: "Mataraman", badge: "Kecamatan", dist: 60 },
+          { name: "Simpang Empat Pengaron", badge: "Kecamatan", dist: 75 },
+          { name: "Karang Intan", badge: "Kecamatan", dist: 48 },
+          { name: "Aranio (Riam Kanan)", badge: "Kecamatan", dist: 65 }
+        ]
+      },
+      {
+        group: "Tanah Laut (Pelaihari & Industri Bati-Bati)",
+        items: [
+          { name: "Bati-Bati (Kawasan Industri)", badge: "Pabrik / Industri", dist: 50 },
+          { name: "Tambang Ulang", badge: "Kecamatan", dist: 56 },
+          { name: "Pelaihari Kota", badge: "Kabupaten", dist: 65 },
+          { name: "Takisung (Pesisir Pantai)", badge: "Kecamatan", dist: 85 },
+          { name: "Kurau & Bumi Makmur", badge: "Kecamatan", dist: 52 },
+          { name: "Batu Ampar", badge: "Kecamatan", dist: 85 },
+          { name: "Jorong", badge: "Kecamatan", dist: 105 },
+          { name: "Asam-Asam", badge: "Kecamatan", dist: 125 },
+          { name: "Kintap", badge: "Kecamatan", dist: 155 }
+        ]
+      },
+      {
+        group: "Barito Kuala (Batola & Pesisir Sungai)",
+        items: [
+          { name: "Marabahan Kota", badge: "Kabupaten", dist: 48 },
+          { name: "Alalak (Handil Bakti / Semangat Dalam)", badge: "Kecamatan", dist: 12 },
+          { name: "Anjir Muara & Anjir Pasar", badge: "Kecamatan", dist: 28 },
+          { name: "Rantau Badauh", badge: "Kecamatan", dist: 38 },
+          { name: "Mandastana", badge: "Kecamatan", dist: 24 },
+          { name: "Tamban & Mekarsari", badge: "Kecamatan", dist: 35 },
+          { name: "Cerbon & Bakumpai", badge: "Kecamatan", dist: 54 }
+        ]
+      },
+      {
+        group: "Banua Anam (Tapin, HSS, HST, HSU, Balangan, Tabalong)",
+        items: [
+          { name: "Binuang (Tapin)", badge: "Sentra Tambang/Niaga", dist: 85 },
+          { name: "Rantau Kota (Tapin)", badge: "Kabupaten", dist: 105 },
+          { name: "Kandangan Kota (HSS)", badge: "Kabupaten", dist: 135 },
+          { name: "Daha Selatan / Negara (HSS)", badge: "Sentra Pengrajin", dist: 155 },
+          { name: "Loksado (HSS Pegunungan)", badge: "Kecamatan", dist: 168 },
+          { name: "Barabai Kota (HST)", badge: "Kabupaten", dist: 165 },
+          { name: "Batu Benawa / Pagat (HST)", badge: "Kecamatan", dist: 175 },
+          { name: "Birayang & Batang Alai (HST)", badge: "Kecamatan", dist: 180 },
+          { name: "Amuntai Kota (HSU)", badge: "Kabupaten", dist: 190 },
+          { name: "Danau Panggang & Babirik (HSU)", badge: "Kecamatan", dist: 210 },
+          { name: "Paringin Kota (Balangan)", badge: "Kabupaten", dist: 205 },
+          { name: "Batumandi & Lampihong (Balangan)", badge: "Kecamatan", dist: 215 },
+          { name: "Halong & Juai (Balangan)", badge: "Kecamatan", dist: 230 },
+          { name: "Kelua (Tabalong)", badge: "Kecamatan", dist: 215 },
+          { name: "Tanjung Kota (Tabalong)", badge: "Kabupaten", dist: 235 },
+          { name: "Murung Pudak (Tabalong)", badge: "Kecamatan", dist: 242 },
+          { name: "Haruai & Jaro (Tabalong)", badge: "Kecamatan", dist: 270 }
+        ]
+      },
+      {
+        group: "Pesisir Timur Kalsel (Tanah Bumbu & Kotabaru)",
+        items: [
+          { name: "Satui / Sungai Danau (Tanbu)", badge: "Kecamatan", dist: 185 },
+          { name: "Angsana (Tanbu)", badge: "Kecamatan", dist: 215 },
+          { name: "Pagatan / Kusan Hilir (Tanbu)", badge: "Kecamatan", dist: 240 },
+          { name: "Batulicin Kota / Simpang Empat (Tanbu)", badge: "Kabupaten", dist: 260 },
+          { name: "Pelabuhan Feri Batulicin", badge: "Pelabuhan", dist: 265 },
+          { name: "Serongga & Kelumpang Hilir (Kotabaru)", badge: "Kecamatan", dist: 285 },
+          { name: "Stagen (Kotabaru)", badge: "Kecamatan", dist: 295 },
+          { name: "Kotabaru Kota (Pulau Laut)", badge: "Kabupaten", dist: 310 }
+        ]
+      },
+      {
+        group: "Kota Utama Kalimantan Lainnya (Kalteng & Kaltim)",
+        items: [
+          { name: "Kuala Kapuas (Kalteng)", badge: "Kota Kapuas", dist: 85 },
+          { name: "Basarang & Anjir Serapat (Kalteng)", badge: "Kalteng", dist: 75 },
+          { name: "Palangkaraya Kota (Kalteng)", badge: "Ibukota Kalteng", dist: 190 },
+          { name: "Pahandut / Sebangau (Palangkaraya)", badge: "Kalteng", dist: 195 },
+          { name: "Balikpapan Kota (Kaltim)", badge: "Kaltim", dist: 490 },
+          { name: "Kariangau & Sepinggan (Balikpapan)", badge: "Kaltim", dist: 495 },
+          { name: "Samarinda Kota (Kaltim)", badge: "Ibukota Kaltim", dist: 600 },
+          { name: "Palaran & Loa Janan (Samarinda)", badge: "Kaltim", dist: 590 }
+        ]
+      }
+    ];
+
+    const cargoGroups = [
+      {
+        group: "Pindahan & Tempat Tinggal",
+        items: [
+          "Pindahan Kos / Kamar Mahasiswa",
+          "Pindahan Rumah Kontrakan (1-2 Kamar)",
+          "Pindahan Rumah Penuh / Keluarga",
+          "Pindahan Kantor / Ruko / Rukan",
+          "Pindahan Booth / Kios Kontainer / Stand Usaha"
+        ]
+      },
+      {
+        group: "Perabot & Mebel (Furniture)",
+        items: [
+          "Lemari Pakaian (2 - 3 Pintu)",
+          "Springbed King / Queen / Kasur Busa",
+          "Sofa Tamu / Kursi Kayu Jati",
+          "Meja Makan, Meja Belajar & Kursi Kantor",
+          "Rak Piring, Rak Besi & Etalase Kaca Toko"
+        ]
+      },
+      {
+        group: "Elektronik & Rumah Tangga",
+        items: [
+          "Kulkas 1 Pintu / 2 Pintu / Freezer Box",
+          "Mesin Cuci (Top / Front Loading)",
+          "TV LED Besar & Sound System / Salon Audio",
+          "AC, Kipas Blower & Water Dispenser",
+          "Kompor Gas, Tabung Elpiji & Galon Air"
+        ]
+      },
+      {
+        group: "Dagangan UMKM, Toko & Pasar",
+        items: [
+          "Kardus Stok Toko / Paket Grosir Harian",
+          "Barang Dagangan Sembako (Beras, Gula, Minyak)",
+          "Barang Pasar Basah / Sayur Mayur / Ikan",
+          "Buah-Buahan Lokal Kalsel (Jeruk, Pisang, Rambutan)",
+          "Pakaian / Baju Konveksi / Karung Bal-Balan",
+          "Perlengkapan Warung Makan / Rombong Bakso / Booth"
+        ]
+      },
+      {
+        group: "Material Bangunan & Tukang",
+        items: [
+          "Semen, Kalsium & Cat Tembok / Tiner",
+          "Bata Merah, Batako & Roster Beton",
+          "Pasir, Koral, Batu Belah (Kemasan Karung)",
+          "Besi Beton, Seng Gelombang, Pipa PVC & Baja Ringan",
+          "Keramik / Granit Lantai (Dus)",
+          "Pintu Kayu, Kusen & Genteng Soka"
+        ]
+      },
+      {
+        group: "Otomotif, Mesin & Alat Teknik",
+        items: [
+          "Sepeda Motor (Matic / Bebek / Trail / Sport)",
+          "Sepeda Listrik / Sepeda Gowes",
+          "Genset Listrik / Kompresor Angin / Mesin Las",
+          "Mesin Pompa Air / Mesin Alkon Tambang / Pertanian",
+          "Sparepart Alat Berat, Ban Truk & Perkakas Bengkel"
+        ]
+      },
+      {
+        group: "Pertanian, Perkebunan & Peternakan",
+        items: [
+          "Pakan Ayam / Ikan / Pakan Ternak Karungan",
+          "Pupuk Urea / NPK / Kompos Karungan",
+          "Hasil Panen Gabah / Padi / Beras Lokal Banjar",
+          "Hasil Kebun Sawit, Karet / Getah Karungan",
+          "Bibit Pohon, Polybag Tanaman & Peralatan Tani"
+        ]
+      }
+    ];
+
+    // Helper: Calculate indicative road distance
+    function calculateDistance(jemput, destinationName) {
+      if (!destinationName) return '~35 km';
+      if (destinationName.toLowerCase().includes(jemput.toLowerCase())) {
+        return `Dalam kota ${jemput} (~5-15 km)`;
+      }
+
+      let found = null;
+      for (const grp of destinationGroups) {
+        const item = grp.items.find(i => i.name === destinationName);
+        if (item) { found = item; break; }
+      }
+      if (!found) return '~35 km';
+
+      let base = found.dist;
+      if (jemput === 'Banjarbaru') {
+        if (found.name.includes('Banjarmasin')) return '~35 km';
+        if (found.name.includes('Martapura')) return '~8 km';
+        if (found.name.includes('Gambut')) return '~20 km';
+        if (found.name.includes('Pelaihari')) return '~40 km';
+        if (found.name.includes('Bati-Bati')) return '~22 km';
+        if (found.name.includes('Marabahan')) return '~75 km';
+        if (base > 50 && !found.name.includes('Kalteng')) base = base - 15;
+      } else if (jemput === 'Martapura') {
+        if (found.name.includes('Banjarmasin')) return '~42 km';
+        if (found.name.includes('Banjarbaru')) return '~8 km';
+        if (found.name.includes('Gambut')) return '~26 km';
+        if (found.name.includes('Pelaihari')) return '~48 km';
+        if (base > 60 && !found.name.includes('Kalteng')) base = base - 25;
+      } else if (jemput === 'Gambut') {
+        if (found.name.includes('Banjarmasin')) return '~16 km';
+        if (found.name.includes('Banjarbaru')) return '~20 km';
+        if (found.name.includes('Pelaihari')) return '~52 km';
+        if (base > 50 && !found.name.includes('Kalteng')) base = base - 10;
+      } else if (jemput === 'Pelaihari') {
+        if (found.name.includes('Bati-Bati')) return '~20 km';
+        if (found.name.includes('Banjarbaru')) return '~40 km';
+        if (found.name.includes('Banjarmasin')) return '~65 km';
+        if (found.name.includes('Tanah Laut') || found.name.includes('Takisung') || found.name.includes('Kintap')) {
+          base = Math.max(15, base - 50);
+        } else {
+          base = base + 45;
+        }
+      } else if (jemput === 'Bati-Bati') {
+        if (found.name.includes('Pelaihari')) return '~20 km';
+        if (found.name.includes('Banjarbaru')) return '~22 km';
+        if (found.name.includes('Banjarmasin')) return '~50 km';
+        if (found.name.includes('Tanah Laut')) base = Math.max(15, base - 35);
+      } else if (jemput === 'Marabahan') {
+        if (found.name.includes('Banjarmasin')) return '~48 km';
+        if (found.name.includes('Banjarbaru')) return '~75 km';
+        if (found.name.includes('Kapuas')) return '~55 km';
+        if (found.name.includes('Batola') || found.name.includes('Alalak')) base = Math.max(15, base - 30);
+      }
+
+      return `~${Math.max(8, base)} km`;
+    }
+
+    function updateEstimatorDistance() {
+      const jemput = document.getElementById('est-jemput').value;
+      const tujuan = document.getElementById('est-tujuan').value;
+      const badge = document.getElementById('est-distance-badge');
+      const dist = calculateDistance(jemput, tujuan);
+      badge.textContent = `${dist} (${jemput} → ${tujuan})`;
+    }
+
+    // Render Searchable Options for Destinations
+    function renderDestinationOptions(query = '') {
+      const container = document.getElementById('options-tujuan');
+      if (!container) return;
+      container.innerHTML = '';
+      const q = query.toLowerCase().trim();
+      let matchCount = 0;
+      const currentVal = document.getElementById('est-tujuan').value;
+
+      destinationGroups.forEach(grp => {
+        const filtered = grp.items.filter(item => 
+          !q || item.name.toLowerCase().includes(q) || item.badge.toLowerCase().includes(q)
+        );
+
+        if (filtered.length > 0) {
+          const grpLabel = document.createElement('div');
+          grpLabel.className = 'opt-group-label';
+          grpLabel.textContent = grp.group;
+          container.appendChild(grpLabel);
+
+          filtered.forEach(item => {
+            matchCount++;
+            const opt = document.createElement('div');
+            opt.className = `search-option ${item.name === currentVal ? 'selected' : ''}`;
+            opt.innerHTML = `<span>${item.name}</span><span class="opt-badge">${item.badge}</span>`;
+            opt.addEventListener('click', () => {
+              setDestination(item.name);
+              closeAllSearchableDropdowns();
+            });
+            container.appendChild(opt);
+          });
+        }
+      });
+
+      if (matchCount === 0) {
+        container.innerHTML = `<div class="no-results">Tidak ada wilayah tujuan yang cocok dengan "${query}"</div>`;
+      }
+    }
+
+    // Render Searchable Options for Cargo
+    function renderCargoOptions(query = '') {
+      const container = document.getElementById('options-muatan');
+      if (!container) return;
+      container.innerHTML = '';
+      const q = query.toLowerCase().trim();
+      let matchCount = 0;
+      const currentVal = document.getElementById('est-muatan').value;
+
+      cargoGroups.forEach(grp => {
+        const filtered = grp.items.filter(item => !q || item.toLowerCase().includes(q));
+
+        if (filtered.length > 0) {
+          const grpLabel = document.createElement('div');
+          grpLabel.className = 'opt-group-label';
+          grpLabel.textContent = grp.group;
+          container.appendChild(grpLabel);
+
+          filtered.forEach(item => {
+            matchCount++;
+            const opt = document.createElement('div');
+            opt.className = `search-option ${item === currentVal ? 'selected' : ''}`;
+            opt.innerHTML = `<span>${item}</span>`;
+            opt.addEventListener('click', () => {
+              setCargo(item);
+              closeAllSearchableDropdowns();
+            });
+            container.appendChild(opt);
+          });
+        }
+      });
+
+      if (matchCount === 0) {
+        container.innerHTML = `<div class="no-results">Tidak ada muatan yang cocok dengan "${query}"</div>`;
+      }
+    }
+
+    function setDestination(name) {
+      document.getElementById('est-tujuan').value = name;
+      document.getElementById('text-tujuan').textContent = name;
+      updateEstimatorDistance();
+      renderDestinationOptions('');
+    }
+
+    function setCargo(name) {
+      document.getElementById('est-muatan').value = name;
+      document.getElementById('text-muatan').textContent = name;
+      renderCargoOptions('');
+    }
+
+    function closeAllSearchableDropdowns() {
+      document.querySelectorAll('.searchable-select').forEach(el => el.classList.remove('open'));
+    }
+
+    // Initialize Dropdowns & Event Listeners
+    const wrapTujuan = document.getElementById('wrap-tujuan');
+    const triggerTujuan = document.getElementById('trigger-tujuan');
+    const searchTujuan = document.getElementById('search-tujuan');
+
+    const wrapMuatan = document.getElementById('wrap-muatan');
+    const triggerMuatan = document.getElementById('trigger-muatan');
+    const searchMuatan = document.getElementById('search-muatan');
+
+    if (triggerTujuan) {
+      triggerTujuan.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = wrapTujuan.classList.contains('open');
+        closeAllSearchableDropdowns();
+        if (!isOpen) {
+          wrapTujuan.classList.add('open');
+          renderDestinationOptions('');
+          searchTujuan.value = '';
+          setTimeout(() => searchTujuan.focus(), 80);
+        }
+      });
+      searchTujuan.addEventListener('input', (e) => renderDestinationOptions(e.target.value));
+      searchTujuan.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    if (triggerMuatan) {
+      triggerMuatan.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = wrapMuatan.classList.contains('open');
+        closeAllSearchableDropdowns();
+        if (!isOpen) {
+          wrapMuatan.classList.add('open');
+          renderCargoOptions('');
+          searchMuatan.value = '';
+          setTimeout(() => searchMuatan.focus(), 80);
+        }
+      });
+      searchMuatan.addEventListener('input', (e) => renderCargoOptions(e.target.value));
+      searchMuatan.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    document.addEventListener('click', () => closeAllSearchableDropdowns());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllSearchableDropdowns();
+    });
+
+    document.getElementById('est-jemput').addEventListener('change', updateEstimatorDistance);
+
+    // Prevent Lenis / page scroll interception while scrolling inside searchable dropdowns
+    document.querySelectorAll('.searchable-dropdown').forEach(dropdown => {
+      dropdown.addEventListener('wheel', (e) => {
+        e.stopPropagation();
+        const opts = dropdown.querySelector('.searchable-options');
+        if (opts) {
+          opts.scrollTop += e.deltaY;
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      dropdown.addEventListener('touchmove', (e) => {
+        e.stopPropagation();
+      }, { passive: true });
+    });
+
+    // Initial render
+    renderDestinationOptions('');
+    renderCargoOptions('');
+    updateEstimatorDistance();
+
+    function selectRouteCity(city) {
+      let targetName = "Banjarbaru Kota";
+      for (const grp of destinationGroups) {
+        const item = grp.items.find(i => i.name.toLowerCase().includes(city.toLowerCase()));
+        if (item) { targetName = item.name; break; }
+      }
+      setDestination(targetName);
+      const estBar = document.querySelector('.quick-estimator-bar');
+      if (lenis && estBar) {
+        lenis.scrollTo(estBar, { offset: -90, duration: 1.2 });
+      } else if (estBar) {
+        estBar.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Submit Estimator to WhatsApp
+    document.getElementById('btn-submit-estimate').addEventListener('click', () => {
+      const jemput = document.getElementById('est-jemput').value;
+      const tujuan = document.getElementById('est-tujuan').value;
+      const muatan = document.getElementById('est-muatan').value;
+      const distText = document.getElementById('est-distance-badge').textContent;
+
+      const message = 
+        `Halo TitikTuju, ulun handak cek tarif angkutan barang:\n` +
+        `• Titik Jemput: ${jemput}\n` +
+        `• Titik Tujuan: ${tujuan} (${distText})\n` +
+        `• Jenis Muatan: ${muatan}\n\n` +
+        `Mohon rekomendasi unit armada terdekat dan estimasi tarifnya, terima kasih.`;
+
+      window.open(`https://wa.me/62895704893952?text=${encodeURIComponent(message)}`, '_blank');
+    });
+
+    // 3. Armada Filter Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const armadaCards = document.querySelectorAll('.armada-card');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        armadaCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 4. FAQ Accordion Toggle
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        faqItems.forEach(i => i.classList.remove('open'));
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+
+    // 5. High-Performance Parallax & Smooth Momentum Engine
+    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lenis = null;
+
+    if (!isReducedMotion && typeof Lenis !== 'undefined') {
+      lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1.0,
+        touchMultiplier: 1.5,
+      });
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    // Cache DOM Elements to eliminate querySelector overhead
+    const layerBg = document.getElementById('layer-bg');
+    const layerMid = document.getElementById('layer-mid');
+    const layerFg = document.getElementById('layer-fg');
+    const timelineStage = document.getElementById('timeline-stage');
+    const timelineProgress = document.getElementById('timeline-progress');
+    const timelineItems = timelineStage ? Array.from(timelineStage.querySelectorAll('.timeline-item')) : [];
+    const desktopNavLinks = Array.from(document.querySelectorAll('.nav-links a'));
+    const bottomTabItems = Array.from(document.querySelectorAll('.bottom-tab-item'));
+
+    const trackedSections = [
+      { id: 'keunggulan', el: document.getElementById('keunggulan') },
+      { id: 'armada', el: document.getElementById('armada') },
+      { id: 'wilayah', el: document.getElementById('wilayah') },
+      { id: 'cara-pesan', el: document.getElementById('cara-pesan') },
+      { id: 'faq', el: document.getElementById('faq') }
+    ];
+
+    // Layout Metrics Cache (Prevents Forced Reflow / Layout Thrashing during scroll)
+    let cachedTimelineTop = 0;
+    let cachedTimelineHeight = 0;
+    let cachedTimelineItemMids = [];
+    let cachedSectionRanges = [];
+    let cachedWindowHeight = window.innerHeight;
+
+    function refreshLayoutMetrics() {
+      cachedWindowHeight = window.innerHeight;
+      const docScroll = window.scrollY || window.pageYOffset;
+
+      if (timelineStage) {
+        const rect = timelineStage.getBoundingClientRect();
+        cachedTimelineTop = rect.top + docScroll;
+        cachedTimelineHeight = rect.height;
+
+        cachedTimelineItemMids = timelineItems.map(item => {
+          const itemRect = item.getBoundingClientRect();
+          return (itemRect.top + docScroll) + itemRect.height * 0.4;
+        });
+      }
+
+      cachedSectionRanges = trackedSections.map(sec => {
+        if (!sec.el) return { id: sec.id, top: 0, bottom: 0 };
+        const top = sec.el.getBoundingClientRect().top + docScroll;
+        return {
+          id: sec.id,
+          top: top,
+          bottom: top + sec.el.offsetHeight
+        };
+      });
+    }
+
+    // Measure once on init, on window load, and on window resize
+    refreshLayoutMetrics();
+    window.addEventListener('load', refreshLayoutMetrics);
+    window.addEventListener('resize', refreshLayoutMetrics);
+
+    // High-performance scroll handler (Runs in microseconds, 60-120 FPS guaranteed)
+    let currentActiveNavId = '';
+    function onScrollTick(scrollY) {
+      if (isReducedMotion) return;
+
+      // A. Hero Parallax: Only run on desktop (>960px) to prevent vertical collision with Section Keunggulan on stacked mobile layouts
+      if (window.innerWidth > 960 && scrollY < cachedWindowHeight * 1.5) {
+        if (layerBg) layerBg.style.transform = `translate3d(0, ${scrollY * 0.28}px, 0)`;
+        if (layerMid) layerMid.style.transform = `translate3d(0, ${scrollY * 0.48}px, 0)`;
+        if (layerFg) layerFg.style.transform = `translate3d(0, ${scrollY * 0.06}px, 0)`;
+      } else if (window.innerWidth <= 960) {
+        if (layerBg && layerBg.style.transform !== 'none') layerBg.style.transform = 'none';
+        if (layerMid && layerMid.style.transform !== 'none') layerMid.style.transform = 'none';
+        if (layerFg && layerFg.style.transform !== 'none') layerFg.style.transform = 'none';
+      }
+
+      // B. Section 7: Zig-Zag Timeline Progress & Card Activation
+      if (timelineStage && timelineProgress && cachedTimelineHeight > 0) {
+        const currentProgress = (scrollY + cachedWindowHeight * 0.72) - cachedTimelineTop;
+        let percent = (currentProgress / cachedTimelineHeight) * 100;
+        percent = Math.max(0, Math.min(100, percent));
+        timelineProgress.style.height = `${percent}%`;
+
+        const triggerLine = scrollY + cachedWindowHeight * 0.72;
+        for (let i = 0; i < timelineItems.length; i++) {
+          const itemMid = cachedTimelineItemMids[i] || 0;
+          if (itemMid <= triggerLine) {
+            timelineItems[i].classList.add('active');
+          } else {
+            timelineItems[i].classList.remove('active');
+          }
+        }
+      }
+
+      // C. Scrollspy: Active State Synchronizer
+      const scrollThreshold = scrollY + 160;
+      let matchedId = '';
+      for (let i = 0; i < cachedSectionRanges.length; i++) {
+        const range = cachedSectionRanges[i];
+        if (scrollThreshold >= range.top && scrollThreshold < range.bottom) {
+          matchedId = range.id;
+          break;
+        }
+      }
+
+      if (matchedId !== currentActiveNavId) {
+        currentActiveNavId = matchedId;
+        desktopNavLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${matchedId}`);
+        });
+        bottomTabItems.forEach(tab => {
+          tab.classList.toggle('active', tab.getAttribute('data-tab') === matchedId);
+        });
+      }
+    }
+
+    if (lenis) {
+      lenis.on('scroll', (e) => onScrollTick(e.scroll));
+    } else {
+      window.addEventListener('scroll', () => onScrollTick(window.scrollY));
+    }
+
+    // Interactive 3D Cursor Tilt on Hero Section (Desktop)
+    if (!isReducedMotion && window.innerWidth > 900) {
+      const heroStage = document.getElementById('hero-stage');
+      if (heroStage) {
+        heroStage.addEventListener('mousemove', (e) => {
+          const rect = heroStage.getBoundingClientRect();
+          const x = (e.clientX - (rect.left + rect.width / 2)) / 35;
+          const y = (e.clientY - (rect.top + rect.height / 2)) / 35;
+          const scrollY = window.scrollY;
+
+          if (layerBg) layerBg.style.transform = `translate3d(${x * 0.3}px, ${scrollY * 0.28 + y * 0.3}px, 0)`;
+          if (layerMid) layerMid.style.transform = `translate3d(${x * 0.7}px, ${scrollY * 0.48 + y * 0.7}px, 0)`;
+          if (layerFg) layerFg.style.transform = `translate3d(${x * 1.2}px, ${scrollY * 0.06 + y * 1.2}px, 0)`;
+        });
+      }
+    }
+
+    // 6. Scroll Reveal & Staggered Entrance Engine (IntersectionObserver)
+    if (!isReducedMotion && 'IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+            setTimeout(refreshLayoutMetrics, 400);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      document.querySelectorAll('.reveal-item, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+        revealObserver.observe(el);
+      });
+    } else {
+      document.querySelectorAll('.reveal-item, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+        el.classList.add('revealed');
+      });
+    }
+
+    // 7. Natural & Silky Smooth Anchor Navigation (Gentle S-Curve Easing)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#' || !href) return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          if (lenis) {
+            lenis.scrollTo(target, {
+              offset: -75,
+              duration: 1.2,
+              // Natural S-Curve (easeInOutCubic): gentle takeoff, smooth glide, gentle touchdown
+              easing: (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+            });
+          } else {
+            const targetPos = target.getBoundingClientRect().top + window.pageYOffset - 75;
+            window.scrollTo({
+              top: targetPos,
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
