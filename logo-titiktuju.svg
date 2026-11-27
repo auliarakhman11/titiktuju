@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" width="800" height="280">
+  <g id="icon-titiktuju">
+    <path id="accent-wing-top" d="M 132 92 Q 158 74 182 106 L 160 128 Z" fill="#F2B029"/>
+    <path id="accent-wing-bottom" d="M 224 144 Q 258 174 236 202 L 202 166 Z" fill="#F2B029"/>
+    <path id="path-bar-1" d="M 86.5 196.5 L 171.5 111.5 L 188.5 128.5 L 103.5 213.5 Z" fill="#124E55"/>
+    <circle id="dot-outer" cx="95" cy="205" r="32" fill="#124E55"/>
+    <circle id="dot-inner" cx="95" cy="205" r="12" fill="#F2B029"/>
+    <path id="path-arrow" d="M 137 200 L 226 111 L 206 91 L 281 74 L 264.5 149.5 L 244.5 129.5 L 174 200 Z" fill="#124E55"/>
+  </g>
+  <g id="wordmark-titiktuju">
+    <text x="315" y="162" font-family="Plus Jakarta Sans, Montserrat, DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="92" fill="#124E55" letter-spacing="-2">TitikTuju</text>
+    <text x="318" y="210" font-family="Plus Jakarta Sans, Montserrat, DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="33" fill="#124E55" letter-spacing="10">ANGKUTAN</text>
+  </g>
+</svg>
